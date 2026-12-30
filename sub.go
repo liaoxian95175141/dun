@@ -261,7 +261,7 @@ func frag(s string) string { return url.PathEscape(s) }
 func linkReality(st *State, name string) string {
 	r := st.Reality
 	return fmt.Sprintf("vless://%s@%s?encryption=none&flow=xtls-rprx-vision&security=reality&sni=%s&fp=chrome&pbk=%s&sid=%s&type=tcp#%s",
-		r.UUID, hostPort(strings.Trim(st.srvAddr(), "[]"), r.PubPort), st.TLS.Host, r.PublicKey, r.ShortID, frag(name))
+		r.UUID, hostPort(st.TLS.Host, r.PubPort), st.TLS.Host, r.PublicKey, r.ShortID, frag(name))
 }
 
 func linkAnyTLS(st *State, name string) string {
@@ -346,7 +346,7 @@ func buildNodes(st *State) []node {
     reality-opts:
       public-key: %s
       short-id: %s
-`, q(n), strings.Trim(st.srvAddr(), "[]"), r.PubPort, r.UUID, st.TLS.Host, r.PublicKey, q(r.ShortID))})
+`, q(n), q(st.TLS.Host), r.PubPort, r.UUID, st.TLS.Host, r.PublicKey, q(r.ShortID))})
 	}
 	if st.AnyTLS != nil {
 		n := base + "-AnyTLS"
